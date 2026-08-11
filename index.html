@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amar Dhillon — REALTOR® | Tracy &amp; Central Valley Real Estate</title>
+<meta name="description" content="Unofficial design concept for a REALTOR® website. Not a live business site.">
+<meta name="robots" content="noindex,nofollow">
+<style>
+  :root{
+    --ink:#10131a;
+    --ink-soft:#4a5261;
+    --line:#e4e6ec;
+    --paper:#ffffff;
+    --paper-2:#f7f8fa;
+    --brand:#0f2f4f;
+    --brand-2:#153f68;
+    --gold:#b98a2e;
+    --gold-soft:#f3e9d4;
+    --radius:14px;
+    --shadow:0 1px 2px rgba(16,19,26,.04),0 8px 30px rgba(16,19,26,.07);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:"Georgia","Times New Roman",serif;font-weight:600;line-height:1.15;letter-spacing:-.01em;margin:0}
+  a{color:inherit}
+  .wrap{width:min(1120px,92vw);margin:0 auto}
+  .eyebrow{
+    font-family:inherit;font-size:12px;font-weight:600;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--gold);margin:0 0 14px
+  }
+
+  /* ---------- spec banner ---------- */
+  .spec-banner{
+    background:#7a2e12;color:#fff;font-size:13px;line-height:1.5;
+    padding:11px 0;text-align:center
+  }
+  .spec-banner b{font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:11.5px}
+  .spec-banner span{opacity:.9}
+
+  /* ---------- nav ---------- */
+  header.nav{
+    position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);
+    backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line)
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;height:72px}
+  .brand{display:flex;flex-direction:column;line-height:1.1;text-decoration:none}
+  .brand b{font-family:Georgia,serif;font-size:19px;letter-spacing:.01em}
+  .brand span{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);margin-top:3px}
+  .nav-links{display:flex;gap:30px;align-items:center}
+  .nav-links a{text-decoration:none;font-size:14.5px;color:var(--ink-soft);transition:color .18s}
+  .nav-links a:hover{color:var(--ink)}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:12px 22px;border-radius:999px;font-size:14.5px;font-weight:600;
+    text-decoration:none;border:1px solid transparent;cursor:pointer;transition:.18s;white-space:nowrap
+  }
+  .btn-primary{background:var(--brand);color:#fff}
+  .btn-primary:hover{background:var(--brand-2);transform:translateY(-1px)}
+  .btn-ghost{border-color:var(--line);color:var(--ink);background:#fff}
+  .btn-ghost:hover{border-color:var(--ink);}
+  .nav-toggle{display:none;background:none;border:0;font-size:24px;cursor:pointer;color:var(--ink)}
+
+  /* ---------- hero ---------- */
+  .hero{
+    background:
+      radial-gradient(900px 420px at 88% -10%, rgba(185,138,46,.16), transparent 60%),
+      linear-gradient(180deg,#0f2f4f 0%,#0b2440 100%),
+      var(--brand);
+    color:#fff;padding:88px 0 96px;position:relative;overflow:hidden
+  }
+  .hero:after{
+    content:"";position:absolute;inset:auto 0 0 0;height:1px;background:rgba(255,255,255,.12)
+  }
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:64px;align-items:center}
+  .hero h1{font-size:clamp(38px,5.2vw,60px);color:#fff}
+  .hero p.lede{font-size:18.5px;color:rgba(255,255,255,.78);max-width:52ch;margin:22px 0 32px}
+  .hero .eyebrow{color:#e5c37c}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+  .hero .btn-ghost{background:transparent;border-color:rgba(255,255,255,.35);color:#fff}
+  .hero .btn-ghost:hover{background:rgba(255,255,255,.1);border-color:#fff}
+  .hero .btn-primary{background:var(--gold);color:#1c1405}
+  .hero .btn-primary:hover{background:#cb9a37}
+
+  .portrait{position:relative;justify-self:center}
+  .portrait img{
+    width:min(330px,70vw);aspect-ratio:3/4;object-fit:cover;object-position:top center;
+    border-radius:18px;display:block;box-shadow:0 24px 60px rgba(0,0,0,.38);
+    background:#1b3a5a
+  }
+  .portrait .badge{
+    position:absolute;left:-22px;bottom:26px;background:#fff;color:var(--ink);
+    border-radius:12px;padding:14px 18px;box-shadow:var(--shadow);min-width:150px
+  }
+  .portrait .badge b{display:block;font-family:Georgia,serif;font-size:22px;line-height:1}
+  .portrait .badge span{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+
+  /* ---------- stat bar ---------- */
+  .stats{border-bottom:1px solid var(--line);background:var(--paper-2)}
+  .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+  .stat{padding:30px 8px;text-align:center;border-right:1px solid var(--line)}
+  .stat:last-child{border-right:0}
+  .stat b{display:block;font-family:Georgia,serif;font-size:30px;line-height:1.1}
+  .stat span{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+
+  section{padding:88px 0}
+  .section-head{max-width:60ch;margin-bottom:44px}
+  .section-head h2{font-size:clamp(28px,3.6vw,40px)}
+  .section-head p{color:var(--ink-soft);font-size:17px;margin:14px 0 0}
+
+  /* ---------- about ---------- */
+  .about{background:#fff}
+  .about-grid{display:grid;grid-template-columns:1fr 380px;gap:64px;align-items:start}
+  .about p{font-size:17.5px;color:#2b313c;margin:0 0 18px}
+  .pull{
+    border-left:3px solid var(--gold);padding:4px 0 4px 22px;margin:28px 0;
+    font-family:Georgia,serif;font-size:20px;font-style:italic;color:var(--brand)
+  }
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+  .facts{list-style:none;margin:0;padding:0}
+  .facts li{display:flex;justify-content:space-between;gap:18px;padding:13px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+  .facts li:last-child{border-bottom:0}
+  .facts li span:first-child{color:var(--ink-soft)}
+  .facts li span:last-child{font-weight:600;text-align:right}
+
+  /* ---------- listings ---------- */
+  .listings{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  .prop{
+    display:block;text-decoration:none;color:inherit;
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+    box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s,border-color .2s
+  }
+  a.prop:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(16,19,26,.12);border-color:var(--brand)}
+  a.prop:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+  a.prop:hover .view{color:var(--brand);gap:9px}
+  .view{
+    display:inline-flex;align-items:center;gap:5px;margin-top:12px;
+    font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--ink-soft);transition:.18s
+  }
+  .prop .thumb{
+    height:180px;display:flex;align-items:flex-start;justify-content:space-between;padding:16px;
+    background:linear-gradient(135deg,#193f63,#0f2f4f 60%,#0b2440);
+    color:#fff
+  }
+  .prop.sold .thumb{background:linear-gradient(135deg,#3c4453,#232a36)}
+  .tag{
+    font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+    background:var(--gold);color:#1c1405;padding:6px 11px;border-radius:999px
+  }
+  .prop.sold .tag{background:#fff;color:#232a36}
+  .prop .body{padding:20px 22px 24px}
+  .prop h3{font-size:18px;margin-bottom:6px}
+  .prop .meta{font-size:14px;color:var(--ink-soft)}
+  .prop .price{font-family:Georgia,serif;font-size:24px;margin-top:14px;color:var(--brand)}
+  .prop.sold .price{color:#3c4453}
+  .note{font-size:13px;color:var(--ink-soft);margin-top:26px}
+
+  /* ---------- areas ---------- */
+  .areas-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .area{
+    border:1px solid var(--line);border-radius:12px;padding:20px 18px;background:#fff;
+    font-weight:600;font-size:15.5px;transition:.18s
+  }
+  .area:hover{border-color:var(--brand);background:var(--paper-2)}
+  .area span{display:block;font-weight:400;font-size:13px;color:var(--ink-soft);margin-top:3px}
+
+  /* ---------- contact ---------- */
+  .contact{background:var(--brand);color:#fff}
+  .contact .section-head h2{color:#fff}
+  .contact .section-head p{color:rgba(255,255,255,.75)}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+  .cinfo{list-style:none;padding:0;margin:0}
+  .cinfo li{padding:18px 0;border-bottom:1px solid rgba(255,255,255,.16)}
+  .cinfo li:first-child{padding-top:0}
+  .cinfo strong{display:block;font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;color:#e5c37c;font-weight:600;margin-bottom:5px}
+  .cinfo a{text-decoration:none}
+  .cinfo a:hover{text-decoration:underline}
+  form{background:#fff;border-radius:var(--radius);padding:30px;color:var(--ink)}
+  .field{margin-bottom:16px}
+  .field label{display:block;font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:7px}
+  .field input,.field textarea{
+    width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:9px;
+    font:inherit;font-size:15px;background:var(--paper-2);transition:.16s
+  }
+  .field input:focus,.field textarea:focus{outline:none;border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(15,47,79,.09)}
+  .field textarea{min-height:118px;resize:vertical}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  form .btn{width:100%;padding:15px}
+  .consent{font-size:11.5px;color:var(--ink-soft);margin:14px 0 0;line-height:1.5}
+
+  /* ---------- footer ---------- */
+  footer{background:#0a1a2b;color:rgba(255,255,255,.6);padding:52px 0 40px;font-size:13.5px}
+  .foot-grid{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;align-items:flex-start}
+  footer b{color:#fff;font-family:Georgia,serif;font-size:16px;display:block;margin-bottom:8px;font-weight:600}
+  .legal{margin-top:34px;padding-top:22px;border-top:1px solid rgba(255,255,255,.12);font-size:12px;line-height:1.65}
+
+  @media(max-width:900px){
+    .nav-links{display:none}
+    .nav-toggle{display:block}
+    .nav-links.open{
+      display:flex;position:absolute;top:72px;left:0;right:0;background:#fff;
+      flex-direction:column;gap:0;padding:8px 6vw 20px;border-bottom:1px solid var(--line)
+    }
+    .nav-links.open a{padding:12px 0;border-bottom:1px solid var(--line);width:100%}
+    .hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr;gap:44px}
+    .portrait{justify-self:start}
+    .portrait .badge{left:auto;right:-10px}
+    .grid-3,.areas-grid{grid-template-columns:1fr 1fr}
+    .stats-grid{grid-template-columns:1fr 1fr}
+    .stat:nth-child(2){border-right:0}
+    .stat:nth-child(1),.stat:nth-child(2){border-bottom:1px solid var(--line)}
+    section{padding:64px 0}
+  }
+  @media(max-width:560px){
+    .grid-3,.areas-grid,.row{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<div class="spec-banner">
+  <div class="wrap">
+    <b>Design concept &mdash; not a live site.</b>
+    <span>An unofficial website proposal prepared for review. Not affiliated with, operated by, or endorsed by EXIT Realty Consultants. Do not use the details below to contact anyone.</span>
+  </div>
+</div>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top">
+      <b>Amar Dhillon</b>
+      <span>REALTOR® &middot; CalDRE# 01975551</span>
+    </a>
+    <nav class="nav-links" id="navlinks">
+      <a href="#about">About</a>
+      <a href="#listings">Listings</a>
+      <a href="#sold">Recent Sales</a>
+      <a href="#areas">Areas Served</a>
+      <a class="btn btn-primary" href="tel:+12092074582">(209) 207-4582</a>
+    </nav>
+    <button class="nav-toggle" id="navtoggle" aria-label="Menu">&#9776;</button>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Tracy &middot; Manteca &middot; Mountain House</p>
+      <h1>Real estate that starts with listening.</h1>
+      <p class="lede">
+        I help first-time buyers, move-up families and investors across the Central Valley
+        buy and sell with confidence — honestly, patiently, and always in your best interest.
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#contact">Book a free consultation</a>
+        <a class="btn btn-ghost" href="#listings">View my listings</a>
+      </div>
+    </div>
+    <div class="portrait">
+      <img src="data:image/jpeg;base64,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" alt="Amar Dhillon, REALTOR®">
+      <div class="badge">
+        <b>Tracy, CA</b>
+        <span>Central Valley</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="wrap stats-grid">
+    <div class="stat"><b>$1.1M</b><span>Top sale</span></div>
+    <div class="stat"><b>$3.2M</b><span>Recent closed volume</span></div>
+    <div class="stat"><b>3</b><span>Languages spoken</span></div>
+    <div class="stat"><b>4</b><span>Cities served</span></div>
+  </div>
+</div>
+
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <div>
+      <p class="eyebrow">About</p>
+      <h2>Straightforward advice, start to close.</h2>
+      <p class="pull">"Nothing is more exciting to me than the gratifying feeling I get from helping people meet their real estate goals."</p>
+      <p>
+        You can count on me to always do what's in your best interest. I pride myself on being honest,
+        trustworthy and knowledgeable in the real estate market — and on making sure you understand every
+        step before you take it.
+      </p>
+      <p>
+        I know how important it is to find your dream home, or to get the best possible offer for the one
+        you already own. Whether you're an experienced investor or buying your very first place, I'll guide
+        you through pricing, negotiation and closing without the pressure and without the jargon.
+      </p>
+      <p>
+        I work with clients in English, Hindi and Punjabi throughout Tracy, Manteca, Mountain House and the
+        surrounding Central Valley. Call or email any time and let's set up a conversation.
+      </p>
+      <p style="margin-top:28px">
+        <a class="btn btn-primary" href="#contact">Start a conversation</a>
+      </p>
+    </div>
+    <aside class="card">
+      <h3 style="font-size:19px;margin-bottom:16px">At a glance</h3>
+      <ul class="facts">
+        <li><span>Title</span><span>REALTOR®</span></li>
+        <li><span>Brokerage</span><span>EXIT Realty Consultants</span></li>
+        <li><span>License</span><span>CalDRE# 01975551</span></li>
+        <li><span>Languages</span><span>English, Hindi, Punjabi</span></li>
+        <li><span>Office</span><span>924 N Central Ave,<br>Tracy, CA 95376</span></li>
+        <li><span>Mobile</span><span><a href="tel:+12092074582" style="text-decoration:none">(209) 207-4582</a></span></li>
+        <li><span>Office phone</span><span><a href="tel:+12096271111" style="text-decoration:none">(209) 627-1111</a></span></li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<section class="listings" id="listings">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Available now</p>
+      <h2>Current listings</h2>
+      <p>Actively on the market. Ask me about private showings, off-market opportunities and what's coming soon.</p>
+    </div>
+    <div class="grid-3">
+      <a class="prop" href="https://www.exithome.com/Search/34%2BW%2BCarlton%2BWay%2BTracy%2BCA%2B95376?sid=440-561183544" target="_blank" rel="noopener">
+        <div class="thumb"><span class="tag">For sale</span></div>
+        <div class="body">
+          <h3>34 W Carlton Way</h3>
+          <div class="meta">Tracy, CA 95376 &middot; 3 bed &middot; 1 bath</div>
+          <div class="price">$529,999</div>
+          <span class="view">View listing &rarr;</span>
+        </div>
+      </a>
+      <a class="prop" href="#contact" style="border-style:dashed;box-shadow:none">
+        <div class="thumb" style="background:linear-gradient(135deg,#e9edf2,#dfe4ec);color:var(--ink-soft)">
+          <span class="tag" style="background:#fff;color:var(--ink-soft)">Coming soon</span>
+        </div>
+        <div class="body">
+          <h3>Your listing here</h3>
+          <div class="meta">New inventory is added weekly — get on the early list.</div>
+          <span class="view">Join the early list &rarr;</span>
+        </div>
+      </a>
+      <a class="prop" href="#contact" style="border-style:dashed;box-shadow:none">
+        <div class="thumb" style="background:linear-gradient(135deg,#f3e9d4,#e8d7b3);color:#5a4413">
+          <span class="tag">Sellers</span>
+        </div>
+        <div class="body">
+          <h3>What's my home worth?</h3>
+          <div class="meta">Free, no-obligation valuation based on real neighborhood comps.</div>
+          <span class="view">Request yours &rarr;</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="sold">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Track record</p>
+      <h2>Recently sold</h2>
+      <p>A snapshot of closings across Tracy, Manteca and Mountain House — from first-time buyer price points to seven figures.</p>
+    </div>
+    <div class="grid-3">
+      <a class="prop sold" href="https://www.exithome.com/Search/62%2BN%2BSierra%2BMadre%2BSt%2BMountain%2BHouse%2BCA%2B95391?sid=440-560891233" target="_blank" rel="noopener">
+        <div class="thumb"><span class="tag">Sold</span></div>
+        <div class="body">
+          <h3>62 N Sierra Madre St</h3>
+          <div class="meta">Mountain House, CA 95391 &middot; Closed Oct 2025</div>
+          <div class="price">$1,100,000</div>
+          <span class="view">View listing &rarr;</span>
+        </div>
+      </a>
+      <a class="prop sold" href="https://www.exithome.com/Search/1016%2BLavender%2BSt%2BManteca%2BCA%2B95337?sid=440-560941450" target="_blank" rel="noopener">
+        <div class="thumb"><span class="tag">Sold</span></div>
+        <div class="body">
+          <h3>1016 Lavender St</h3>
+          <div class="meta">Manteca, CA 95337 &middot; Closed Dec 2025</div>
+          <div class="price">$825,000</div>
+          <span class="view">View listing &rarr;</span>
+        </div>
+      </a>
+      <a class="prop sold" href="https://www.exithome.com/Search/1412%2BRed%2BRibbons%2BLn%2BManteca%2BCA%2B95337?sid=440-561096595" target="_blank" rel="noopener">
+        <div class="thumb"><span class="tag">Sold</span></div>
+        <div class="body">
+          <h3>1412 Red Ribbons Ln</h3>
+          <div class="meta">Manteca, CA 95337 &middot; Closed Jun 2026</div>
+          <div class="price">$565,000</div>
+          <span class="view">View listing &rarr;</span>
+        </div>
+      </a>
+      <a class="prop sold" href="https://www.exithome.com/Search/170%2BYosemite%2BDr%2BTracy%2BCA%2B95376?sid=440-561185315" target="_blank" rel="noopener">
+        <div class="thumb"><span class="tag">Sold</span></div>
+        <div class="body">
+          <h3>170 Yosemite Dr</h3>
+          <div class="meta">Tracy, CA 95376 &middot; Closed Jul 2026</div>
+          <div class="price">$360,000</div>
+          <span class="view">View listing &rarr;</span>
+        </div>
+      </a>
+      <a class="prop sold" href="https://www.exithome.com/Search/34%2BW%2BCarlton%2BWay%2BTracy%2BCA%2B95376?sid=440-560912736" target="_blank" rel="noopener">
+        <div class="thumb"><span class="tag">Sold</span></div>
+        <div class="body">
+          <h3>34 W Carlton Way</h3>
+          <div class="meta">Tracy, CA 95376 &middot; Closed Sep 2025</div>
+          <div class="price">$350,000</div>
+          <span class="view">View listing &rarr;</span>
+        </div>
+      </a>
+      <a class="prop" href="#contact" style="border-style:dashed;box-shadow:none">
+        <div class="thumb" style="background:linear-gradient(135deg,#e9edf2,#dfe4ec);color:var(--ink-soft)">
+          <span class="tag" style="background:#fff;color:var(--ink-soft)">Next</span>
+        </div>
+        <div class="body">
+          <h3>Yours could be next</h3>
+          <div class="meta">Let's talk about what your home would sell for in today's market.</div>
+          <span class="view">Get started &rarr;</span>
+        </div>
+      </a>
+    </div>
+    <p class="note">Sold data reflects closed transactions. Some listings courtesy of the listing brokerage. Information deemed reliable but not guaranteed.</p>
+  </div>
+</section>
+
+<section class="listings" id="areas">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Coverage</p>
+      <h2>Areas I serve</h2>
+      <p>Based in Tracy, working throughout San Joaquin County and the wider Central Valley.</p>
+    </div>
+    <div class="areas-grid">
+      <div class="area">Tracy<span>95376, 95377, 95391</span></div>
+      <div class="area">Mountain House<span>95391</span></div>
+      <div class="area">Manteca<span>95336, 95337</span></div>
+      <div class="area">Lathrop<span>95330</span></div>
+      <div class="area">Stockton<span>San Joaquin County</span></div>
+      <div class="area">Modesto<span>Stanislaus County</span></div>
+      <div class="area">Ripon<span>95366</span></div>
+      <div class="area">Turlock<span>95380</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow" style="color:#e5c37c">Get in touch</p>
+      <h2>Let's talk about your move.</h2>
+      <p>No pressure, no obligation — just a straight answer about what your options look like right now.</p>
+    </div>
+    <div class="contact-grid">
+      <ul class="cinfo">
+        <li><strong>Call or text</strong><a href="tel:+12092074582">(209) 207-4582</a></li>
+        <li><strong>Office</strong><a href="tel:+12096271111">(209) 627-1111</a></li>
+        <li><strong>Brokerage</strong>EXIT Realty Consultants<br>924 N Central Ave, Tracy, CA 95376</li>
+        <li><strong>Languages</strong>English &middot; Hindi &middot; Punjabi</li>
+        <li><strong>License</strong>CalDRE# 01975551</li>
+      </ul>
+      <form onsubmit="event.preventDefault();this.querySelector('.btn').textContent='Thanks — I’ll be in touch shortly';this.querySelector('.btn').style.background='#1d7a4d';">
+        <div class="row">
+          <div class="field"><label for="fn">First name</label><input id="fn" required></div>
+          <div class="field"><label for="ln">Last name</label><input id="ln" required></div>
+        </div>
+        <div class="row">
+          <div class="field"><label for="em">Email</label><input id="em" type="email" required></div>
+          <div class="field"><label for="ph">Phone</label><input id="ph" type="tel"></div>
+        </div>
+        <div class="field"><label for="ms">How can I help?</label><textarea id="ms" placeholder="Buying, selling, or just exploring?" required></textarea></div>
+        <button class="btn btn-primary" type="submit">Send message</button>
+        <p class="consent">By submitting this form you consent to receive calls or texts from Amar Dhillon / EXIT Realty Consultants. Consent is not a condition of purchase. Message &amp; data rates may apply; reply STOP to unsubscribe.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <b>Amar Dhillon, REALTOR®</b>
+        EXIT Realty Consultants<br>
+        924 N Central Ave, Tracy, CA 95376<br>
+        CalDRE# 01975551
+      </div>
+      <div>
+        <b>Contact</b>
+        Mobile: <a href="tel:+12092074582" style="color:#fff;text-decoration:none">(209) 207-4582</a><br>
+        Office: <a href="tel:+12096271111" style="color:#fff;text-decoration:none">(209) 627-1111</a>
+      </div>
+      <div>
+        <b>Explore</b>
+        <a href="#about" style="color:inherit;text-decoration:none">About</a><br>
+        <a href="#listings" style="color:inherit;text-decoration:none">Listings</a><br>
+        <a href="#sold" style="color:inherit;text-decoration:none">Recent sales</a>
+      </div>
+    </div>
+    <p class="legal">
+      <strong style="color:#fff">This page is an unofficial design concept prepared for review, not a live business website.</strong>
+      It is not affiliated with, operated by, or endorsed by EXIT Realty Consultants, and the contact details
+      shown are reproduced from a public agent directory for demonstration purposes only.<br><br>
+      Each EXIT Realty office is independently owned and operated. Equal Housing Opportunity.
+      Information deemed reliable but not guaranteed. Not intended to solicit properties already listed.
+      &copy; <span id="yr">2026</span> Amar Dhillon.
+    </p>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('navtoggle').addEventListener('click',function(){
+    document.getElementById('navlinks').classList.toggle('open');
+  });
+  document.querySelectorAll('#navlinks a').forEach(function(a){
+    a.addEventListener('click',function(){document.getElementById('navlinks').classList.remove('open');});
+  });
+  document.getElementById('yr').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
